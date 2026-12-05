@@ -1,0 +1,222 @@
+/* ==========================================================================
+   WAYFARER — Responsive Styles
+   Breakpoints: 1440+, 1024, 768, 425, 375, 320
+   ========================================================================== */
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1340px;
+  }
+}
+
+/* Standard Desktop / Small Laptop (<= 1120px) */
+@media (max-width: 1120px) {
+  .grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .search-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+/* Tablet & Below (<= 1024px) */
+@media (max-width: 1024px) {
+  :root {
+    --section-pad: 64px;
+  }
+
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .split-layout,
+  .split-layout-even {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    position: static;
+  }
+
+  .dashboard-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .dashboard-nav-btn {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet Portrait (<= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --section-pad: 52px;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  .grid-4,
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .search-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .weather-forecast-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .budget-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ride-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .map-container {
+    height: 340px;
+  }
+
+  .preview-thumbs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile (<= 425px) */
+@media (max-width: 425px) {
+  :root {
+    --section-pad: 44px;
+    --nav-height: 64px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 32px 0 28px;
+  }
+
+  .hero-featured-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .weather-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-forecast-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ride-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .itinerary-item {
+    flex-direction: column;
+  }
+
+  .map-container {
+    height: 280px;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+  }
+
+  .toast-container {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    max-width: none;
+  }
+}
+
+/* Small & Extra-Small Mobile (<= 375px and 320px) */
+@media (max-width: 375px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .panel,
+  .ride-card,
+  .weather-card,
+  .sos-card {
+    padding: 16px;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+  }
+
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 0.875rem;
+  }
+}
