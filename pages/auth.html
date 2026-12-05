@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Sign In / Sign Up — WAYFARER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="nav-logo-mark" aria-hidden="true"><i data-lucide="compass" style="width:16px;height:16px;"></i></span>
+        <span>WAYFARER</span>
+      </a>
+      <nav class="nav-links">
+        <a href="destinations.html" class="nav-link">Explore</a>
+        <a href="planner.html" class="nav-link">Plan a Trip</a>
+        <a href="taxi-pooling.html" class="nav-link">Taxi Pooling</a>
+        <a href="experiences.html" class="nav-link">Local Experiences</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions">
+        <a href="../index.html" class="btn btn-secondary btn-sm">Back to Home</a>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-nav-links">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+      <a href="destinations.html" class="mobile-nav-link">Explore</a>
+      <a href="planner.html" class="mobile-nav-link">Plan a Trip</a>
+      <a href="taxi-pooling.html" class="mobile-nav-link">Taxi Pooling</a>
+    </nav>
+  </div>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <!-- Supabase Connection Status / Quick Config -->
+      <div id="supabase-config-banner" class="demo-notice mb-2">
+        <span id="supabase-status-text">Checking Supabase connection...</span>
+      </div>
+
+      <div id="supabase-setup-box" class="panel mb-2 hidden" style="padding:14px;background:var(--bg-secondary);">
+        <p style="font-size:0.82rem;margin-bottom:10px;color:var(--text-secondary);">
+          Connect your Supabase project to enable live Email Authentication and PostgreSQL storage:
+        </p>
+        <div class="form-group mb-1">
+          <label class="form-label" for="sb-url-input">Supabase Project URL</label>
+          <input type="url" id="sb-url-input" class="form-input" placeholder="https://xxxx.supabase.co" />
+        </div>
+        <div class="form-group mb-2">
+          <label class="form-label" for="sb-key-input">Supabase Anon Public Key</label>
+          <input type="text" id="sb-key-input" class="form-input" placeholder="eyJhbGciOi..." />
+        </div>
+        <button type="button" id="sb-save-config-btn" class="btn btn-soft btn-sm btn-block">Save Supabase Keys</button>
+      </div>
+
+      <!-- Role Switcher -->
+      <div class="role-switcher" role="group" aria-label="Select Account Role">
+        <button type="button" class="role-btn active" data-auth-role="traveller">Traveller</button>
+        <button type="button" class="role-btn" data-auth-role="driver">Driver</button>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="tabs" style="margin-bottom:20px;">
+        <button type="button" class="tab-btn active" data-auth-mode="signin">Sign In</button>
+        <button type="button" class="tab-btn" data-auth-mode="signup">Sign Up</button>
+        <button type="button" class="tab-btn" data-auth-mode="forgot">Forgot Password</button>
+      </div>
+
+      <h1 id="auth-title" style="font-family:var(--font-serif);font-size:1.55rem;margin-bottom:18px;">Sign in with Email</h1>
+
+      <form id="auth-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-group hidden" id="auth-name-group">
+          <label class="form-label" for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" class="form-input" placeholder="e.g. Aditi Verma" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" class="form-input" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group hidden" id="auth-vehicle-group">
+          <label class="form-label" for="auth-vehicle">Vehicle Model (Driver)</label>
+          <input type="text" id="auth-vehicle" class="form-input" placeholder="e.g. Toyota Innova Crysta" />
+        </div>
+
+        <div class="form-group" id="auth-password-group">
+          <label class="form-label" for="auth-password">Password</label>
+          <input type="password" id="auth-password" class="form-input" placeholder="Minimum 6 characters" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">Sign In</button>
+      </form>
+
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-color);display:flex;justify-content:space-between;font-size:0.84rem;">
+        <a href="dashboard-traveller.html" class="text-green">Traveller Dashboard →</a>
+        <a href="dashboard-driver.html" class="text-green">Driver Dashboard →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driver Dashboard — WAYFARER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="nav-logo-mark" aria-hidden="true"><i data-lucide="compass" style="width:16px;height:16px;"></i></span>
+        <span>WAYFARER</span>
+      </a>
+      <nav class="nav-links">
+        <a href="destinations.html" class="nav-link">Explore</a>
+        <a href="taxi-pooling.html" class="nav-link">Taxi Pooling</a>
+        <a href="dashboard-driver.html" class="nav-link active">Driver Console</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions">
+        <a href="dashboard-traveller.html" class="btn btn-secondary btn-sm">Switch to Traveller View</a>
+        <a href="auth.html" class="btn btn-primary btn-sm">Account</a>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-nav-links">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+      <a href="taxi-pooling.html" class="mobile-nav-link">Taxi Pooling</a>
+      <a href="dashboard-traveller.html" class="mobile-nav-link">Traveller Dashboard</a>
+      <a href="dashboard-driver.html" class="mobile-nav-link active">Driver Dashboard</a>
+    </nav>
+  </div>
+
+  <main class="section">
+    <div class="container">
+      <div class="demo-notice mb-3">
+        <span><strong>Frontend Demonstration Dashboard:</strong> Driver earnings, route requests, and availability toggles are simulated sample data for UI demonstration.</span>
+      </div>
+
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" aria-label="Driver Dashboard Navigation">
+          <nav class="dashboard-nav">
+            <button type="button" class="dashboard-nav-btn active" data-dash-tab="driver-overview">Profile &amp; Earnings</button>
+            <button type="button" class="dashboard-nav-btn" data-dash-tab="driver-requests">Ride Requests</button>
+            <button type="button" class="dashboard-nav-btn" data-dash-tab="driver-route">Active Route &amp; Seats</button>
+            <button type="button" class="dashboard-nav-btn" data-dash-tab="driver-history">Trip History</button>
+          </nav>
+        </aside>
+
+        <div>
+          <!-- Profile & Earnings -->
+          <section data-dash-panel="driver-overview">
+            <div class="panel mb-3" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+              <div class="driver-profile">
+                <img class="driver-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Driver Profile" />
+                <div>
+                  <h1 style="font-family:var(--font-serif);font-size:1.45rem;" id="driver-welcome-name">Rajeshwar Singh</h1>
+                  <div class="text-muted" style="font-size:0.875rem;">Toyota Innova Crysta · RJ-14-TA-4821 (Demo)</div>
+                  <span id="driver-availability-badge" class="badge badge-green mt-1">Available for Route Pooling</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" id="driver-availability-toggle">Go Offline</button>
+            </div>
+
+            <div class="budget-stats">
+              <div class="stat-box">
+                <span class="stat-box-label">Daily Earnings (Sample)</span>
+                <span class="stat-box-value text-green">₹2,250</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box-label">Monthly Earnings (Sample)</span>
+                <span class="stat-box-value">₹48,600</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box-label">Available Seats Today</span>
+                <span class="stat-box-value">2 / 6</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Ride Requests -->
+          <section data-dash-panel="driver-requests" class="hidden">
+            <h2 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:16px;">Pooled Ride Requests (Demo)</h2>
+            <div id="driver-ride-requests"></div>
+          </section>
+
+          <!-- Active Route -->
+          <section data-dash-panel="driver-route" class="hidden">
+            <h2 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:16px;">Active Route Information</h2>
+            <div class="panel">
+              <div class="ride-route-box mb-2">
+                <span>Jaipur (Sindhi Camp)</span>
+                <span style="color:var(--green-primary);">→</span>
+                <span>Ajmer Junction</span>
+                <span class="badge badge-green" style="margin-left:auto;">2 Seats Open</span>
+              </div>
+              <p class="text-muted" style="font-size:0.9rem;">Intermediate Stops: Bagru · Kishangarh · Ajmer Bypass</p>
+              <p class="text-muted mt-1" style="font-size:0.9rem;">Scheduled Departure: 08:30 AM · Fare per seat: ₹450</p>
+            </div>
+          </section>
+
+          <!-- Trip History -->
+          <section data-dash-panel="driver-history" class="hidden">
+            <h2 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:16px;">Recent Trip History (Sample)</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Date</th><th>Route</th><th>Pooled Seats</th><th>Earnings</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>05 Dec 2026</td><td>Jaipur → Ajmer</td><td>3</td><td>₹1,350</td><td><span class="badge badge-green">Completed</span></td></tr>
+                  <tr><td>04 Dec 2026</td><td>Ajmer → Jaipur</td><td>2</td><td>₹900</td><td><span class="badge badge-green">Completed</span></td></tr>
+                  <tr><td>02 Dec 2026</td><td>Jaipur → Agra</td><td>4</td><td>₹2,720</td><td><span class="badge badge-green">Completed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

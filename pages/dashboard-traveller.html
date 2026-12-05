@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traveller Dashboard — WAYFARER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="nav-logo-mark" aria-hidden="true"><i data-lucide="compass" style="width:16px;height:16px;"></i></span>
+        <span>WAYFARER</span>
+      </a>
+      <nav class="nav-links">
+        <a href="destinations.html" class="nav-link">Explore</a>
+        <a href="planner.html" class="nav-link">Plan a Trip</a>
+        <a href="taxi-pooling.html" class="nav-link">Taxi Pooling</a>
+        <a href="experiences.html" class="nav-link">Local Experiences</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions">
+        <a href="dashboard-driver.html" class="btn btn-secondary btn-sm">Switch to Driver View</a>
+        <a href="auth.html" class="btn btn-primary btn-sm">Account</a>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-nav-links">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+      <a href="destinations.html" class="mobile-nav-link">Explore</a>
+      <a href="planner.html" class="mobile-nav-link">Plan a Trip</a>
+      <a href="taxi-pooling.html" class="mobile-nav-link">Taxi Pooling</a>
+      <a href="dashboard-driver.html" class="mobile-nav-link">Driver Dashboard</a>
+    </nav>
+  </div>
+
+  <main class="section">
+    <div class="container">
+      <div class="demo-notice mb-3">
+        <span><strong>Frontend Demonstration Dashboard:</strong> Data shown here is stored locally in your browser (localStorage) for prototype evaluation.</span>
+      </div>
+
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar" aria-label="Traveller Dashboard Navigation">
+          <nav class="dashboard-nav">
+            <button type="button" class="dashboard-nav-btn active" data-dash-tab="overview">Overview &amp; Trips</button>
+            <button type="button" class="dashboard-nav-btn" data-dash-tab="saved">Saved Destinations</button>
+            <button type="button" class="dashboard-nav-btn" data-dash-tab="itineraries">My Itineraries</button>
+            <button type="button" class="dashboard-nav-btn" data-dash-tab="rides">Taxi Bookings (Demo)</button>
+            <button type="button" class="dashboard-nav-btn" data-dash-tab="budget">Travel Budget</button>
+            <button type="button" class="dashboard-nav-btn" data-dash-tab="experiences">Saved Experiences</button>
+            <button type="button" class="dashboard-nav-btn" data-dash-tab="settings">Account Settings</button>
+          </nav>
+        </aside>
+
+        <div>
+          <!-- Overview -->
+          <section data-dash-panel="overview">
+            <div class="panel mb-3">
+              <span class="badge badge-green mb-1">Traveller Account (Demo)</span>
+              <h1 class="section-title">Welcome back, <span id="traveller-welcome-name">Aditi Verma</span></h1>
+              <p class="text-muted mt-1">Manage your upcoming routes, saved guides, itineraries, and trip budget from one place.</p>
+            </div>
+            <h2 style="font-family:var(--font-serif);font-size:1.35rem;margin-bottom:14px;">Upcoming Trips (Sample)</h2>
+            <div class="grid-2">
+              <div class="panel">
+                <span class="badge badge-green mb-1">Confirmed Demo</span>
+                <h3 style="font-family:var(--font-serif);font-size:1.2rem;">Jaipur Heritage Weekend</h3>
+                <p class="text-muted" style="font-size:0.875rem;">10 Dec – 12 Dec · 2 Travellers · Pooled Cab Reserved</p>
+                <a href="planner.html?dest=Jaipur" class="btn btn-soft btn-sm mt-2">View Itinerary</a>
+              </div>
+              <div class="panel">
+                <span class="badge mb-1">Draft</span>
+                <h3 style="font-family:var(--font-serif);font-size:1.2rem;">Kerala Backwaters</h3>
+                <p class="text-muted" style="font-size:0.875rem;">Planned for January · 4 Days · Nature &amp; Relaxation</p>
+                <a href="planner.html?dest=Kerala" class="btn btn-secondary btn-sm mt-2">Continue Planning</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Saved Destinations -->
+          <section data-dash-panel="saved" class="hidden">
+            <h2 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:16px;">Saved Destinations</h2>
+            <div class="grid-3" id="dash-saved-destinations"></div>
+          </section>
+
+          <!-- My Itineraries -->
+          <section data-dash-panel="itineraries" class="hidden">
+            <h2 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:16px;">Saved Itineraries</h2>
+            <div id="dash-my-itineraries"></div>
+          </section>
+
+          <!-- Taxi Bookings -->
+          <section data-dash-panel="rides" class="hidden">
+            <h2 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:16px;">Taxi Pooling Bookings (Demo)</h2>
+            <div id="dash-taxi-bookings"></div>
+          </section>
+
+          <!-- Budget -->
+          <section data-dash-panel="budget" class="hidden">
+            <h2 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:16px;">Travel Budget Overview</h2>
+            <div class="panel" id="dash-budget-summary"></div>
+          </section>
+
+          <!-- Saved Experiences -->
+          <section data-dash-panel="experiences" class="hidden">
+            <h2 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:16px;">Saved Local Experiences</h2>
+            <div style="display:flex;flex-direction:column;gap:12px;" id="dash-saved-experiences"></div>
+          </section>
+
+          <!-- Settings -->
+          <section data-dash-panel="settings" class="hidden">
+            <h2 style="font-family:var(--font-serif);font-size:1.45rem;margin-bottom:16px;">Account Settings (Demo)</h2>
+            <form class="panel" id="traveller-settings-form" style="max-width:480px;display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="setting-name">Display Name</label>
+                <input type="text" id="setting-name" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setting-email">Email Address</label>
+                <input type="email" id="setting-email" class="form-input" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

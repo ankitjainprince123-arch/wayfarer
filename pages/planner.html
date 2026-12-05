@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Trip Planner &amp; Budget — WAYFARER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="nav-logo-mark" aria-hidden="true"><i data-lucide="compass" style="width:16px;height:16px;"></i></span>
+        <span>WAYFARER</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="destinations.html" class="nav-link">Explore</a>
+        <a href="planner.html" class="nav-link active">Plan a Trip</a>
+        <a href="taxi-pooling.html" class="nav-link">Taxi Pooling</a>
+        <a href="experiences.html" class="nav-link">Local Experiences</a>
+        <a href="experiences.html#safety" class="nav-link">Safety</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions">
+        <a href="auth.html" class="btn btn-secondary btn-sm">Sign In</a>
+        <a href="auth.html?mode=signup" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-nav-links">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+      <a href="destinations.html" class="mobile-nav-link">Explore</a>
+      <a href="planner.html" class="mobile-nav-link active">Plan a Trip</a>
+      <a href="taxi-pooling.html" class="mobile-nav-link">Taxi Pooling</a>
+      <a href="experiences.html" class="mobile-nav-link">Local Experiences</a>
+      <a href="dashboard-traveller.html" class="mobile-nav-link">Traveller Dashboard</a>
+      <a href="dashboard-driver.html" class="mobile-nav-link">Driver Dashboard</a>
+    </nav>
+    <div class="mobile-nav-actions" id="mobile-nav-actions">
+      <a href="auth.html" class="btn btn-secondary btn-block">Sign In</a>
+      <a href="auth.html?mode=signup" class="btn btn-primary btn-block">Get Started</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">AI Travel Planner</span>
+            <h1 class="section-title">Custom itinerary builder</h1>
+            <p class="section-subtitle">Generate day-wise suggested schedules, edit activities, and save to your Traveller Dashboard.</p>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <form class="panel" id="itinerary-form" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="itin-destination">Destination</label>
+              <input type="text" id="itin-destination" class="form-input" value="Jaipur" required />
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="itin-days">Travel Days</label>
+                <input type="number" id="itin-days" class="form-input" min="1" max="10" value="3" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="itin-travellers">Travellers</label>
+                <input type="number" id="itin-travellers" class="form-input" min="1" max="12" value="2" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="itin-budget">Target Budget (₹ INR)</label>
+              <input type="number" id="itin-budget" class="form-input" min="1000" step="500" value="15000" required />
+            </div>
+            <div class="form-group">
+              <span class="form-label">Interests</span>
+              <div class="chip-group">
+                <label class="chip-option"><input type="checkbox" name="interest" value="Adventure" /><span class="chip-label">Adventure</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="History" checked /><span class="chip-label">History</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Nature" /><span class="chip-label">Nature</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Food" checked /><span class="chip-label">Food</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Shopping" /><span class="chip-label">Shopping</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Spirituality" /><span class="chip-label">Spirituality</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Photography" checked /><span class="chip-label">Photography</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Relaxation" /><span class="chip-label">Relaxation</span></label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Generate Itinerary</button>
+          </form>
+
+          <div id="itinerary-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="budget-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Travel Finance</span>
+            <h2 class="section-title">Budget tracker &amp; currency converter</h2>
+          </div>
+        </div>
+
+        <div class="split-layout-even">
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+              <h3 style="font-family:var(--font-serif);font-size:1.3rem;">Trip Budget Manager</h3>
+              <div class="form-group" style="width:160px;">
+                <label class="form-label" for="budget-total-input">Total Budget (₹)</label>
+                <input type="number" id="budget-total-input" class="form-input" min="0" step="500" />
+              </div>
+            </div>
+            <div class="budget-stats" id="budget-summary-stats"></div>
+            <div class="mb-3" id="budget-chart-bars"></div>
+            <form id="budget-expense-form" style="display:grid;grid-template-columns:1.2fr 1fr 0.8fr auto;gap:8px;align-items:end;margin-bottom:16px;">
+              <div class="form-group">
+                <label class="form-label" for="expense-title">Expense</label>
+                <input type="text" id="expense-title" class="form-input" placeholder="e.g. Museum ticket" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="expense-category">Category</label>
+                <select id="expense-category" class="form-select">
+                  <option>Transportation</option><option>Accommodation</option><option>Food</option>
+                  <option>Shopping</option><option>Activities</option><option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="expense-amount">Amount (₹)</label>
+                <input type="number" id="expense-amount" class="form-input" min="1" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+            <div id="budget-expense-list"></div>
+          </div>
+
+          <div class="panel">
+            <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:16px;">Currency Converter</h3>
+            <form id="currency-form" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="curr-amount">Amount</label>
+                <input type="number" id="curr-amount" class="form-input" value="5000" min="0" step="any" required />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;">
+                <div class="form-group">
+                  <label class="form-label" for="curr-from">From</label>
+                  <select id="curr-from" class="form-select">
+                    <option value="INR" selected>INR</option><option value="USD">USD</option><option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option><option value="AED">AED</option><option value="SGD">SGD</option><option value="JPY">JPY</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-secondary" id="curr-swap-btn" aria-label="Swap">⇄</button>
+                <div class="form-group">
+                  <label class="form-label" for="curr-to">To</label>
+                  <select id="curr-to" class="form-select">
+                    <option value="USD" selected>USD</option><option value="INR">INR</option><option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option><option value="AED">AED</option><option value="SGD">SGD</option><option value="JPY">JPY</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Convert Currency</button>
+            </form>
+            <div class="stat-box mt-3">
+              <span class="stat-box-label">Converted Amount</span>
+              <div class="stat-box-value text-green" id="curr-result">--</div>
+              <div class="text-muted mt-1" id="curr-meta" style="font-size:0.78rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© 2026 WAYFARER Smart Tourism Ecosystem.</span>
+      <a href="../index.html" class="text-green">Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/itinerary.js"></script>
+  <script src="../js/budget-currency.js"></script>
+</body>
+</html>

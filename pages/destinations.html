@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Destinations — WAYFARER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="nav-logo-mark" aria-hidden="true"><i data-lucide="compass" style="width:16px;height:16px;"></i></span>
+        <span>WAYFARER</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="destinations.html" class="nav-link active">Explore</a>
+        <a href="planner.html" class="nav-link">Plan a Trip</a>
+        <a href="taxi-pooling.html" class="nav-link">Taxi Pooling</a>
+        <a href="experiences.html" class="nav-link">Local Experiences</a>
+        <a href="experiences.html#safety" class="nav-link">Safety</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions">
+        <a href="auth.html" class="btn btn-secondary btn-sm">Sign In</a>
+        <a href="auth.html?mode=signup" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-nav-links">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+      <a href="destinations.html" class="mobile-nav-link active">Explore</a>
+      <a href="planner.html" class="mobile-nav-link">Plan a Trip</a>
+      <a href="taxi-pooling.html" class="mobile-nav-link">Taxi Pooling</a>
+      <a href="experiences.html" class="mobile-nav-link">Local Experiences</a>
+      <a href="dashboard-traveller.html" class="mobile-nav-link">Traveller Dashboard</a>
+      <a href="dashboard-driver.html" class="mobile-nav-link">Driver Dashboard</a>
+    </nav>
+    <div class="mobile-nav-actions" id="mobile-nav-actions">
+      <a href="auth.html" class="btn btn-secondary btn-block">Sign In</a>
+      <a href="auth.html?mode=signup" class="btn btn-primary btn-block">Get Started</a>
+    </div>
+  </div>
+
+  <main class="section">
+    <div class="container">
+      <!-- Dynamic Detail View when ?id=... is present -->
+      <div id="destination-detail-view" class="hidden"></div>
+
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Destination Directory</span>
+          <h1 class="section-title">All curated destinations</h1>
+          <p class="section-subtitle">Filter by travel style or search by city and state.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button type="button" class="filter-pill active" data-dest-filter="All">All</button>
+          <button type="button" class="filter-pill" data-dest-filter="Popular">Popular</button>
+          <button type="button" class="filter-pill" data-dest-filter="Heritage">Heritage</button>
+          <button type="button" class="filter-pill" data-dest-filter="Mountains">Mountains</button>
+          <button type="button" class="filter-pill" data-dest-filter="Coastal">Coastal</button>
+          <button type="button" class="filter-pill" data-dest-filter="Spiritual">Spiritual</button>
+          <button type="button" class="filter-pill" data-dest-filter="Nature">Nature</button>
+        </div>
+        <div style="min-width:240px;">
+          <label for="dest-filter-search" class="sr-only">Filter destinations</label>
+          <input type="search" id="dest-filter-search" class="form-input" placeholder="Search destinations..." />
+        </div>
+      </div>
+
+      <div class="grid-4" id="destinations-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© 2026 WAYFARER Smart Tourism Ecosystem.</span>
+      <a href="../index.html" class="text-green">Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/destinations.js"></script>
+</body>
+</html>
