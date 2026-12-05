@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAYFARER — One Platform. Smarter Travel. Better Experiences.</title>
+  <meta name="description" content="AI-powered smart tourism platform connecting travellers, pooled taxi routes, local experiences, live weather, and safety tools." />
+
+  <!-- Google Fonts: Playfair Display (Serif) + Inter (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet.js CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- WAYFARER Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ======================== NAVIGATION BAR ======================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="WAYFARER Home">
+        <span class="nav-logo-mark" aria-hidden="true">
+          <i data-lucide="compass" style="width:16px;height:16px;"></i>
+        </span>
+        <span>WAYFARER</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#explore" class="nav-link active">Explore</a>
+        <a href="#itinerary-planner" class="nav-link">Plan a Trip</a>
+        <a href="#taxi-pooling" class="nav-link">Taxi Pooling</a>
+        <a href="#local-experiences" class="nav-link">Local Experiences</a>
+        <a href="#safety" class="nav-link">Safety</a>
+      </nav>
+
+      <div class="nav-actions" id="nav-actions">
+        <a href="pages/auth.html" class="btn btn-secondary btn-sm">Sign In</a>
+        <a href="pages/auth.html?mode=signup" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+    <nav class="mobile-nav-links">
+      <a href="#explore" class="mobile-nav-link active">Explore</a>
+      <a href="#itinerary-planner" class="mobile-nav-link">Plan a Trip</a>
+      <a href="#taxi-pooling" class="mobile-nav-link">Taxi Pooling</a>
+      <a href="#local-experiences" class="mobile-nav-link">Local Experiences</a>
+      <a href="#safety" class="mobile-nav-link">Safety</a>
+      <a href="pages/destinations.html" class="mobile-nav-link">All Destinations</a>
+      <a href="pages/dashboard-traveller.html" class="mobile-nav-link">Traveller Dashboard</a>
+      <a href="pages/dashboard-driver.html" class="mobile-nav-link">Driver Dashboard</a>
+    </nav>
+    <div class="mobile-nav-actions" id="mobile-nav-actions">
+      <a href="pages/auth.html" class="btn btn-secondary btn-block">Sign In</a>
+      <a href="pages/auth.html?mode=signup" class="btn btn-primary btn-block">Get Started</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================== HERO SECTION ======================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-tagline">
+            <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
+            <span>One Platform · Smarter Travel · Better Experiences</span>
+          </div>
+          <h1 class="hero-title">Travel better. Discover more.</h1>
+          <p class="hero-subtitle">
+            Plan thoughtful journeys, find local experiences and share rides along the way.
+          </p>
+          <div class="hero-actions">
+            <a href="#itinerary-planner" class="btn btn-primary btn-lg">Plan Your Trip</a>
+            <a href="#explore" class="btn btn-secondary btn-lg">Explore Destinations</a>
+          </div>
+          <div class="hero-trust-row">
+            <div class="hero-trust-item">
+              <span class="hero-trust-value">8 Curated Regions</span>
+              <span class="hero-trust-label">Heritage, mountains &amp; coasts</span>
+            </div>
+            <div class="hero-trust-item">
+              <span class="hero-trust-value">Smart Route Pooling</span>
+              <span class="hero-trust-label">Share intercity seats (Demo)</span>
+            </div>
+            <div class="hero-trust-item">
+              <span class="hero-trust-value">Live Open Data</span>
+              <span class="hero-trust-label">OpenStreetMap &amp; Open-Meteo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=85"
+              alt="Hawa Mahal sandstone facade in Jaipur, Rajasthan"
+            />
+          </div>
+          <div class="hero-featured-bar">
+            <div class="hero-featured-info">
+              <span class="hero-featured-label">Featured Destination</span>
+              <span class="hero-featured-name">Jaipur, Rajasthan</span>
+            </div>
+            <div class="hero-weather-pill" id="hero-weather-pill" aria-live="polite">
+              <span>Loading Jaipur weather...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SMART TRAVEL SEARCH ======================== -->
+    <section class="search-panel-section" aria-label="Smart Travel Search">
+      <div class="container">
+        <div class="search-panel">
+          <form class="search-form-grid" id="smart-search-form">
+            <div class="form-group autocomplete-wrapper">
+              <label class="form-label" for="search-destination">Destination</label>
+              <div class="input-with-icon">
+                <span class="input-icon"><i data-lucide="search" style="width:16px;height:16px;"></i></span>
+                <input
+                  type="text"
+                  id="search-destination"
+                  class="form-input"
+                  placeholder="Search city or region (e.g. Jaipur, Manali, Udaipur)"
+                  aria-autocomplete="list"
+                  aria-controls="search-autocomplete-list"
+                />
+              </div>
+              <div class="autocomplete-list" id="search-autocomplete-list" role="listbox"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="search-dates">Travel Date</label>
+              <input type="date" id="search-dates" class="form-input" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="search-travellers">Travellers</label>
+              <select id="search-travellers" class="form-select">
+                <option value="1">1 Traveller</option>
+                <option value="2" selected>2 Travellers</option>
+                <option value="3">3 Travellers</option>
+                <option value="4">4 Travellers</option>
+                <option value="5+">5+ Travellers</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Search Trips</button>
+          </form>
+
+          <div class="search-results-drawer" id="search-results-drawer" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== EXPLORE DESTINATIONS ======================== -->
+    <section class="section section-alt" id="explore">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Destination Discovery</span>
+            <h2 class="section-title">Explore India’s finest destinations</h2>
+            <p class="section-subtitle">
+              Curated guides with seasonal timing, local highlights, and direct itinerary planning.
+            </p>
+          </div>
+          <a href="pages/destinations.html" class="btn btn-secondary">View All Destinations</a>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Destination Category Filters">
+            <button type="button" class="filter-pill active" data-dest-filter="All">All</button>
+            <button type="button" class="filter-pill" data-dest-filter="Popular">Popular</button>
+            <button type="button" class="filter-pill" data-dest-filter="Heritage">Heritage</button>
+            <button type="button" class="filter-pill" data-dest-filter="Mountains">Mountains</button>
+            <button type="button" class="filter-pill" data-dest-filter="Coastal">Coastal</button>
+            <button type="button" class="filter-pill" data-dest-filter="Spiritual">Spiritual</button>
+            <button type="button" class="filter-pill" data-dest-filter="Nature">Nature</button>
+          </div>
+          <div style="min-width:240px;">
+            <label for="dest-filter-search" class="sr-only">Filter destinations</label>
+            <input type="search" id="dest-filter-search" class="form-input" placeholder="Filter by city or state..." />
+          </div>
+        </div>
+
+        <div class="grid-4" id="destinations-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== AI TRAVEL ITINERARY PLANNER ======================== -->
+    <section class="section" id="itinerary-planner">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">AI Travel Planner</span>
+            <h2 class="section-title">Build a day-by-day travel schedule</h2>
+            <p class="section-subtitle">
+              Tailor attractions, dining, and pacing to your travel style, then edit or save locally.
+            </p>
+          </div>
+          <a href="pages/planner.html" class="btn btn-secondary">Open Full Planner &amp; Budget</a>
+        </div>
+
+        <div class="split-layout">
+          <form class="panel" id="itinerary-form" style="display:flex;flex-direction:column;gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="itin-destination">Destination</label>
+              <input type="text" id="itin-destination" class="form-input" value="Jaipur" placeholder="e.g. Jaipur, Udaipur, Manali" required />
+            </div>
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="itin-days">Travel Days (1–10)</label>
+                <input type="number" id="itin-days" class="form-input" min="1" max="10" value="3" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="itin-travellers">Travellers</label>
+                <input type="number" id="itin-travellers" class="form-input" min="1" max="12" value="2" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="itin-budget">Estimated Budget (₹ INR)</label>
+              <input type="number" id="itin-budget" class="form-input" min="1000" step="500" value="15000" required />
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Travel Interests</span>
+              <div class="chip-group">
+                <label class="chip-option"><input type="checkbox" name="interest" value="Adventure" /><span class="chip-label">Adventure</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="History" checked /><span class="chip-label">History</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Nature" /><span class="chip-label">Nature</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Food" checked /><span class="chip-label">Food</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Shopping" /><span class="chip-label">Shopping</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Spirituality" /><span class="chip-label">Spirituality</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Photography" checked /><span class="chip-label">Photography</span></label>
+                <label class="chip-option"><input type="checkbox" name="interest" value="Relaxation" /><span class="chip-label">Relaxation</span></label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Generate Itinerary</button>
+          </form>
+
+          <div id="itinerary-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SMART TAXI POOLING ======================== -->
+    <section class="section section-alt" id="taxi-pooling">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Smart Taxi Pooling · Demo</span>
+            <h2 class="section-title">Share your route. Save on your journey.</h2>
+            <p class="section-subtitle">
+              Connect with drivers already travelling along your route and utilize available seats.
+            </p>
+          </div>
+          <a href="pages/taxi-pooling.html" class="btn btn-secondary">Explore Pooling &amp; Routes</a>
+        </div>
+
+        <div class="demo-notice mb-3">
+          <span><strong>Demonstration Data:</strong> Driver profiles, vehicle numbers, seat availability, and fares shown below are sample demonstration listings and do not represent live verified taxi dispatch.</span>
+        </div>
+
+        <form class="panel mb-3" id="taxi-search-form">
+          <div class="search-form-grid" style="grid-template-columns:1fr 1fr 1fr 0.8fr 0.7fr auto;">
+            <div class="form-group">
+              <label class="form-label" for="taxi-pickup">Pickup City</label>
+              <input type="text" id="taxi-pickup" class="form-input" placeholder="e.g. Jaipur" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="taxi-dest">Destination</label>
+              <input type="text" id="taxi-dest" class="form-input" placeholder="e.g. Ajmer" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="taxi-date">Travel Date</label>
+              <input type="date" id="taxi-date" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="taxi-time">Departure</label>
+              <input type="time" id="taxi-time" class="form-input" value="08:00" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="taxi-passengers">Passengers</label>
+              <select id="taxi-passengers" class="form-select">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Search Available Rides</button>
+          </div>
+        </form>
+
+        <div class="grid-3" id="taxi-rides-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== LIVE WEATHER & INTERACTIVE MAP ======================== -->
+    <section class="section" id="weather-maps">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Real-Time Travel Intelligence</span>
+            <h2 class="section-title">Live weather &amp; interactive route maps</h2>
+            <p class="section-subtitle">
+              Dynamic forecasts from Open-Meteo paired with OpenStreetMap and OSRM route previews.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout-even">
+          <!-- Weather Card -->
+          <div class="weather-card">
+            <div class="form-group mb-2">
+              <label class="form-label" for="weather-destination-select">Select Destination for Live Forecast</label>
+              <select id="weather-destination-select" class="form-select"></select>
+            </div>
+            <div id="weather-widget-body" aria-live="polite">
+              <p class="text-muted">Loading weather...</p>
+            </div>
+          </div>
+
+          <!-- Interactive Map -->
+          <div class="panel">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px;">
+              <div class="form-group" style="flex:1;min-width:180px;">
+                <label class="form-label" for="map-route-select">Preview Intercity Corridor (OSRM Demo)</label>
+                <select id="map-route-select" class="form-select">
+                  <option value="ride-1">Jaipur → Ajmer</option>
+                  <option value="ride-2">Jaipur → Agra</option>
+                  <option value="ride-3">Chandigarh → Manali</option>
+                  <option value="ride-4">Udaipur → Jodhpur</option>
+                  <option value="ride-5">Kochi → Alleppey</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="map-route-btn">Show Route</button>
+            </div>
+            <div id="travel-map" class="map-container" aria-label="Interactive OpenStreetMap"></div>
+            <div id="map-route-info" class="mt-2" style="font-size:0.875rem;">
+              <span class="text-muted">Click any destination marker or select a corridor to preview estimated driving distance.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== TRAVELLER SAFETY ======================== -->
+    <section class="section section-alt" id="safety">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Traveller Safety</span>
+            <h2 class="section-title">Practical safety tools on every journey</h2>
+            <p class="section-subtitle">
+              Keep emergency numbers, trusted contacts, and browser location coordinates accessible.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout-even">
+          <div class="sos-card">
+            <span class="badge badge-danger mb-1">Safety Prototype</span>
+            <h3 style="font-family:var(--font-serif);font-size:1.35rem;margin-bottom:8px;">Emergency SOS &amp; Live Location</h3>
+            <p class="text-muted mb-2" style="font-size:0.9rem;">
+              Use browser geolocation to read your current coordinates or test the SOS confirmation flow. No real emergency messages are sent in this frontend prototype.
+            </p>
+            <button type="button" class="sos-trigger-btn mb-2" id="sos-trigger-btn">
+              <i data-lucide="shield-alert" style="width:20px;height:20px;"></i>
+              <span>Trigger SOS Confirmation (Demo)</span>
+            </button>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="safety-locate-btn">Share Live Location (GPS)</button>
+              <button type="button" class="btn btn-soft btn-sm" id="safety-copy-coords">Copy Coordinates</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="arrival-checkin-btn">Arrival Check-In</button>
+            </div>
+
+            <div id="safety-coords-output" class="text-muted" style="font-size:0.85rem;margin-bottom:6px;">
+              Location not yet requested.
+            </div>
+            <div id="arrival-checkin-status" class="text-muted" style="font-size:0.82rem;margin-bottom:16px;"></div>
+
+            <div style="border-top:1px solid var(--border-color);padding-top:14px;">
+              <h4 style="font-size:0.9rem;margin-bottom:8px;">Verified Public Helplines (India)</h4>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.84rem;">
+                <div>National Emergency: <strong>112</strong></div>
+                <div>Tourist Helpline: <strong>1363</strong></div>
+                <div>Ambulance: <strong>108</strong></div>
+                <div>Women Helpline: <strong>1091</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:12px;">Trusted Emergency Contacts</h3>
+            <div id="trusted-contacts-list" class="mb-2"></div>
+            <form id="trusted-contact-form" style="display:flex;flex-direction:column;gap:12px;padding-top:12px;border-top:1px solid var(--border-color);">
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">Contact Name</label>
+                  <input type="text" id="contact-name" class="form-input" placeholder="Full name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-relation">Relationship</label>
+                  <input type="text" id="contact-relation" class="form-input" placeholder="e.g. Family, Friend" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-phone">Phone Number</label>
+                <input type="tel" id="contact-phone" class="form-input" placeholder="+91 98XXX XXXXX" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Save Trusted Contact Locally</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== LOCAL EXPERIENCES ======================== -->
+    <section class="section" id="local-experiences">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Local Discovery · Sample Listings</span>
+            <h2 class="section-title">Local businesses &amp; cultural experiences</h2>
+            <p class="section-subtitle">
+              Discover neighbourhood cafes, craft markets, local guides, and regional kitchens.
+            </p>
+          </div>
+          <a href="pages/experiences.html" class="btn btn-secondary">View All Experiences</a>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Experience Categories">
+            <button type="button" class="filter-pill active" data-exp-filter="All">All</button>
+            <button type="button" class="filter-pill" data-exp-filter="Restaurants">Restaurants</button>
+            <button type="button" class="filter-pill" data-exp-filter="Cafes">Cafes</button>
+            <button type="button" class="filter-pill" data-exp-filter="Local Markets">Local Markets</button>
+            <button type="button" class="filter-pill" data-exp-filter="Tourist Guides">Tourist Guides</button>
+            <button type="button" class="filter-pill" data-exp-filter="Cultural Experiences">Cultural Experiences</button>
+            <button type="button" class="filter-pill" data-exp-filter="Local Activities">Local Activities</button>
+          </div>
+          <div style="min-width:220px;">
+            <label for="exp-search-input" class="sr-only">Search local experiences</label>
+            <input type="search" id="exp-search-input" class="form-input" placeholder="Search places or cities..." />
+          </div>
+        </div>
+
+        <div class="grid-3" id="experiences-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== BUDGET TRACKER & CURRENCY CONVERTER ======================== -->
+    <section class="section section-alt" id="budget-currency">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Travel Finance</span>
+            <h2 class="section-title">Budget tracker &amp; live currency converter</h2>
+            <p class="section-subtitle">
+              Track trip spending across categories in local storage and convert currencies using live rates.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout-even">
+          <!-- Budget Tracker -->
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+              <h3 style="font-family:var(--font-serif);font-size:1.3rem;">Trip Budget Manager</h3>
+              <div class="form-group" style="width:160px;">
+                <label class="form-label" for="budget-total-input">Total Budget (₹)</label>
+                <input type="number" id="budget-total-input" class="form-input" min="0" step="500" />
+              </div>
+            </div>
+
+            <div class="budget-stats" id="budget-summary-stats"></div>
+
+            <div class="mb-3">
+              <h4 style="font-size:0.88rem;margin-bottom:10px;color:var(--text-secondary);">Spending Breakdown</h4>
+              <div id="budget-chart-bars"></div>
+            </div>
+
+            <form id="budget-expense-form" style="display:grid;grid-template-columns:1.2fr 1fr 0.8fr auto;gap:8px;align-items:end;margin-bottom:16px;">
+              <div class="form-group">
+                <label class="form-label" for="expense-title">Expense</label>
+                <input type="text" id="expense-title" class="form-input" placeholder="e.g. Museum ticket" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="expense-category">Category</label>
+                <select id="expense-category" class="form-select">
+                  <option>Transportation</option>
+                  <option>Accommodation</option>
+                  <option>Food</option>
+                  <option>Shopping</option>
+                  <option>Activities</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="expense-amount">Amount (₹)</label>
+                <input type="number" id="expense-amount" class="form-input" min="1" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+
+            <div id="budget-expense-list" style="max-height:210px;overflow-y:auto;"></div>
+          </div>
+
+          <!-- Currency Converter -->
+          <div class="panel">
+            <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:16px;">Currency Converter</h3>
+            <form id="currency-form" style="display:flex;flex-direction:column;gap:14px;">
+              <div class="form-group">
+                <label class="form-label" for="curr-amount">Amount</label>
+                <input type="number" id="curr-amount" class="form-input" value="5000" min="0" step="any" required />
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;">
+                <div class="form-group">
+                  <label class="form-label" for="curr-from">From</label>
+                  <select id="curr-from" class="form-select">
+                    <option value="INR" selected>INR — Indian Rupee</option>
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="GBP">GBP — British Pound</option>
+                    <option value="AED">AED — UAE Dirham</option>
+                    <option value="SGD">SGD — Singapore Dollar</option>
+                    <option value="JPY">JPY — Japanese Yen</option>
+                  </select>
+                </div>
+
+                <button type="button" class="btn btn-secondary" id="curr-swap-btn" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+
+                <div class="form-group">
+                  <label class="form-label" for="curr-to">To</label>
+                  <select id="curr-to" class="form-select">
+                    <option value="USD" selected>USD — US Dollar</option>
+                    <option value="INR">INR — Indian Rupee</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="GBP">GBP — British Pound</option>
+                    <option value="AED">AED — UAE Dirham</option>
+                    <option value="SGD">SGD — Singapore Dollar</option>
+                    <option value="JPY">JPY — Japanese Yen</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Convert Currency</button>
+            </form>
+
+            <div class="stat-box mt-3">
+              <span class="stat-box-label">Converted Amount</span>
+              <div class="stat-box-value text-green" id="curr-result">--</div>
+              <div class="text-muted mt-1" id="curr-meta" style="font-size:0.78rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== VIRTUAL DESTINATION PREVIEW ======================== -->
+    <section class="section" id="virtual-preview">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Visual Gallery</span>
+            <h2 class="section-title">Virtual destination preview</h2>
+            <p class="section-subtitle">
+              Browse curated photography galleries and key highlights before you travel.
+            </p>
+          </div>
+          <div class="form-group" style="min-width:240px;">
+            <label class="form-label" for="preview-dest-select">Choose Destination</label>
+            <select id="preview-dest-select" class="form-select"></select>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <div class="preview-stage">
+              <img id="preview-stage-img" src="" alt="Destination preview" />
+            </div>
+            <div class="preview-thumbs" id="preview-thumbs"></div>
+          </div>
+
+          <div class="panel">
+            <span class="badge mb-1">360° Interactive Tour Placeholder (Static Gallery)</span>
+            <h3 id="preview-dest-title" style="font-family:var(--font-serif);font-size:1.5rem;margin-bottom:8px;">Jaipur</h3>
+            <p id="preview-dest-desc" class="text-muted mb-2" style="font-size:0.925rem;"></p>
+            <h4 style="font-size:0.9rem;margin-bottom:8px;">Destination Highlights</h4>
+            <ul id="preview-highlights" class="mb-3"></ul>
+            <a href="pages/destinations.html" class="btn btn-primary btn-sm">Open Full Destination Guides</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="nav-logo-mark" aria-hidden="true">
+              <i data-lucide="compass" style="width:16px;height:16px;"></i>
+            </span>
+            <span>WAYFARER</span>
+          </a>
+          <p>One Platform. Smarter Travel. Better Experiences. Connecting travellers, pooled routes, and local discovery.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="pages/destinations.html">Explore Destinations</a></li>
+            <li><a href="pages/planner.html">AI Itinerary Planner</a></li>
+            <li><a href="pages/taxi-pooling.html">Smart Taxi Pooling</a></li>
+            <li><a href="pages/experiences.html">Local Experiences</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Accounts (Demo)</h4>
+          <ul class="footer-links">
+            <li><a href="pages/auth.html">Sign In / Sign Up</a></li>
+            <li><a href="pages/dashboard-traveller.html">Traveller Dashboard</a></li>
+            <li><a href="pages/dashboard-driver.html">Driver Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Open Data Sources</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap &amp; Nominatim</a></li>
+            <li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo Weather</a></li>
+            <li><a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM Routing</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 WAYFARER Smart Tourism Ecosystem. Frontend Prototype.</span>
+        <span>Sample driver &amp; business listings are for demonstration purposes only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/data.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/destinations.js"></script>
+  <script src="js/itinerary.js"></script>
+  <script src="js/taxi-pooling.js"></script>
+  <script src="js/safety.js"></script>
+  <script src="js/experiences.js"></script>
+  <script src="js/budget-currency.js"></script>
+</body>
+</html>
